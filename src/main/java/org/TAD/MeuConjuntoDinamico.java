@@ -11,8 +11,11 @@ public class MeuConjuntoDinamico {
     }
 
     public void add(int element) {
+        if (contains(element)) {
+            return;
+        }
         if (size == array.length) {
-            array = Arrays.copyOf(array, size * 2);
+            array = Arrays.copyOf(array, Math.max(1, array.length * 2));
         }
         array[size++] = element;
     }

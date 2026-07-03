@@ -1,5 +1,7 @@
 package org.TAD;
 
+import java.util.NoSuchElementException;
+
 public class MinhaPilhaEncadeada {
     private Node top;
     private int size;
@@ -22,7 +24,7 @@ public class MinhaPilhaEncadeada {
 
     public int pop() {
         if (size == 0) {
-            throw new RuntimeException("Pilha vazia");
+            throw new NoSuchElementException("Pilha vazia");
         }
         int element = top.data;
         top = top.next;

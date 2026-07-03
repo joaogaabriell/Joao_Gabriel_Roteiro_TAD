@@ -1,6 +1,7 @@
 package org.TAD;
 
 import java.util.Arrays;
+import java.util.NoSuchElementException;
 public class MinhaFila {
     private int[] array;
     private int front;
@@ -16,7 +17,13 @@ public class MinhaFila {
 
     public void enqueue(int element) {
         if (size == array.length) {
-            array = Arrays.copyOf(array, size * 2);
+            int[] novoArray = new int[Math.max(1, array.length * 2)];
+            for (int i = 0; i < size; i++) {
+                novoArray[i] = array[(front + i) % array.length];
+            }
+            array = novoArray;
+            front = 0;
+            rear = size - 1;
         }
         rear = (rear + 1) % array.length;
         array[rear] = element;
@@ -25,7 +32,7 @@ public class MinhaFila {
 
     public int dequeue() {
         if (size == 0) {
-            throw new RuntimeException("Fila vazia");
+            throw new NoSuchElementException("Fila vazia");
         }
         int element = array[front];
         front = (front + 1) % array.length;

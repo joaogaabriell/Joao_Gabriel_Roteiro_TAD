@@ -1,5 +1,7 @@
 package org.TAD;
 
+import java.util.NoSuchElementException;
+
 public class MinhaFilaEncadeada {
     private Node head, tail;
     private int size;
@@ -26,7 +28,7 @@ public class MinhaFilaEncadeada {
 
     public int dequeue() {
         if (size == 0) {
-            throw new RuntimeException("Fila vazia");
+            throw new NoSuchElementException("Fila vazia");
         }
         int element = head.data;
         head = head.next;

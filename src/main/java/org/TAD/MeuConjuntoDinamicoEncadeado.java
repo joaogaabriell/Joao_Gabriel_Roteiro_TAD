@@ -14,6 +14,9 @@ public class MeuConjuntoDinamicoEncadeado {
     }
 
     public void add(int element) {
+        if (contains(element)) {
+            return;
+        }
         Node newNode = new Node(element);
         newNode.next = head;
         head = newNode;
