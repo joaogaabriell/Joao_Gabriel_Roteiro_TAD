@@ -35,6 +35,13 @@ public class MeuConjuntoDinamicoTest {
     }
 
     @Test
+    public void testAddDuplicadoNaoAumentaConjunto() {
+        conjunto.add(5);
+        conjunto.add(5);
+        assertEquals(1, conjunto.size());
+    }
+
+    @Test
     public void testSize() {
         assertEquals(0, conjunto.size());
         conjunto.add(4);
